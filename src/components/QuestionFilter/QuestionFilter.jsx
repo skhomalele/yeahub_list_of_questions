@@ -1,46 +1,79 @@
-import { useEffect, useState } from 'react';
 import styles from './styles.module.css';
-import { getSkills, getSpecializations } from '../../api/apiQuestions';
 import FilterGroup from '../FilterGroup/FilterGroup';
 import SearchInput from '../SearchInput/SearchInput';
 import { LEVEL, RATING, STATUS } from '../../constants/constants';
+import { useFetch } from '../../helpers/hooks/useFetch';
+import { getSkills } from '../../api/apiQuestions';
+import FilterSkeleton from '../Skeleton/FilterSkeleton';
 
-const QuestionFilter = () => {
-  const [skills, setSkills] = useState([]);
-  const [specializations, setSpecializations] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [search, setSearch] = useState('');
+const QuestionFilter = ({ filters, changeFilters, specializations }) => {
+  const currentSpecialization = specializations?.find(
+    (el) => el.slug === filters.specializationSlug,
+  );
+  const specId = currentSpecialization?.id;
 
-  useEffect(() => {
-    const fetchSkills = async () => {
-      setIsLoading(true);
-      const response = await getSkills();
-      setSkills(response);
-      setIsLoading(false);
-    };
-    fetchSkills();
-  }, []);
+  const { data: skills, isLoading } = useFetch(getSkills, {
+    specializations: specId ? [specId] : [],
+  });
 
-  useEffect(() => {
-    const fetchSpecializations = async () => {
-      setIsLoading(true);
-      const response = await getSpecializations();
-      setSpecializations(response);
-      setIsLoading(false);
-    };
-    fetchSpecializations();
-  }, []);
+  const handleToggleString = (filterKey, value) => {
+    const newValue = filters[filterKey] === value ? '' : value;
 
-  console.log(search);
+    if (filterKey === 'specializationSlug') {
+      changeFilters({ specializationSlug: newValue, skills: [], page: 1, titleOrDescription: '' });
+    } else {
+      changeFilters(filterKey, newValue);
+    }
+  };
+
+  const handleToggleArray = (filterKey, value) => {
+    const currentArray = filters[filterKey] || [];
+    if (currentArray.includes(value)) {
+      const newArr = currentArray.filter((el) => el !== value);
+      changeFilters(filterKey, newArr);
+    } else if (!currentArray.includes(value)) {
+      changeFilters(filterKey, [...currentArray, value]);
+    }
+  };
+
   return (
     <aside className={styles.sidebar}>
-      <SearchInput search={search} setSearch={setSearch} />
+      <SearchInput
+        search={filters.titleOrDescription}
+        setSearch={(value) => changeFilters('titleOrDescription', value)}
+      />
 
-      <FilterGroup title="Специализация" group={specializations} />
-      <FilterGroup title="Выберите навыки" group={skills} />
-      <FilterGroup title="Сложность" group={LEVEL} />
-      <FilterGroup title="Рейтинг вопросов" group={RATING} />
-      <FilterGroup title="Статус" group={STATUS} />
+      {isLoading ? (
+        [...Array(3)].map((_, i) => <FilterSkeleton key={i} />)
+      ) : (
+        <>
+          <FilterGroup
+            title="Специализация"
+            group={specializations ? specializations : []}
+            selectedValue={filters.specializationSlug}
+            onToggle={(val) => handleToggleString('specializationSlug', val)}
+          />
+          <FilterGroup
+            title="Выберите навыки"
+            group={skills ? skills : []}
+            selectedValues={filters.skills}
+            onToggle={(val) => handleToggleArray('skills', val)}
+          />
+          <FilterGroup
+            title="Сложность"
+            group={LEVEL}
+            selectedValues={filters.complexity}
+            onToggle={(val) => handleToggleArray('complexity', val)}
+          />
+          <FilterGroup
+            title="Рейтинг вопросов"
+            group={RATING}
+            selectedValues={filters.rate}
+            onToggle={(val) => handleToggleArray('rate', val)}
+          />
+          <FilterGroup title="Статус" group={STATUS} />
+        </>
+      )}
     </aside>
   );
 };

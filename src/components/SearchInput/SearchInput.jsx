@@ -5,11 +5,11 @@ import searchIcon from '../../assets/search_icon.svg';
 const SearchInput = ({ search, setSearch }) => {
   return (
     <div className={styles.searchWrapper}>
-      <img src={searchIcon} alt="search_icon" className={styles.searchIcon} />
+      <img src={searchIcon} alt="search_icon" className={styles.icon} />
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
-        className={styles.searchInput}
+        className={styles.input}
         type="text"
         placeholder="Введите запрос..."
       />

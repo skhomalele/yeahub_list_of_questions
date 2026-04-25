@@ -1,31 +1,42 @@
-import React, { useEffect, useState } from 'react';
-import { getQuestions } from '../../api/apiQuestions';
 import QuestionItem from '../QuestionItem/QuestionItem';
 import styles from './styles.module.css';
+import QuestionFilterMobile from '../QuestionFilterMobile/QuestionFilterMobile';
+import Pagination from '../Pagination/Pagination';
+import BaseSkeleton from '../Skeleton/BaseSkeleton';
 
-const QuestionList = () => {
-  const [questions, setQuestions] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
+const QuestionList = ({
+  questions,
+  isLoading,
+  filters,
+  changeFilters,
+  questionsCount,
+  specializations,
+}) => {
+  const totalPages = Math.ceil(questionsCount / 10);
+  const handleNextPage = () => changeFilters({ page: filters.page + 1 });
+  const handlePreviusPage = () => changeFilters({ page: filters.page - 1 });
+  const handlePageClick = (value) => changeFilters({ page: value });
 
-  useEffect(() => {
-    const fetchQuestions = async () => {
-      setIsLoading(true);
-      const response = await getQuestions();
-      setQuestions(response);
-      setIsLoading(false);
-    };
-    fetchQuestions();
-  }, []);
+  const currentSpec = specializations?.find((el) => el.slug === filters.specializationSlug);
+
+  const pageTitle = currentSpec ? `Вопросы ${currentSpec.title}` : '';
 
   return (
-    <div className={styles.questionList}>
-      <section>
-        <div>
-          <h1 className={styles.questionList__title}>Вопросы React, JavaScript</h1>
+    <section className={styles.wrapper}>
+      <div className={styles.titleWrapper}>
+        <h1 className={styles.title}>{pageTitle}</h1>
+        <div className={styles.mobileOnly}>
+          <QuestionFilterMobile
+            filters={filters}
+            changeFilters={changeFilters}
+            specializations={specializations}
+          />
         </div>
-        <div className={styles.questionList__wrapper}>
-          {!isLoading &&
-            questions.map((el) => (
+      </div>
+      <div className={styles.list}>
+        {isLoading
+          ? [...Array(10)].map((_, i) => <BaseSkeleton key={i} width={'100%'} height={40} />)
+          : questions.map((el) => (
               <QuestionItem
                 key={el.id}
                 title={el.title}
@@ -34,9 +45,19 @@ const QuestionList = () => {
                 shortAnswer={el.shortAnswer}
               />
             ))}
-        </div>
-      </section>
-    </div>
+      </div>
+      {totalPages ? (
+        <Pagination
+          totalPages={totalPages}
+          currentPage={filters.page}
+          handleNextPage={handleNextPage}
+          handlePreviusPage={handlePreviusPage}
+          handlePageClick={handlePageClick}
+        />
+      ) : (
+        <BaseSkeleton width={300} height={30} alignSelf={'center'} />
+      )}
+    </section>
   );
 };
 
