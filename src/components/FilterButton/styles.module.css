@@ -1,17 +1,22 @@
 .filterButton {
   display: flex;
-  padding: 6px 12px;
+  padding: 12px;
   justify-content: center;
   align-items: center;
   gap: 8px;
   border-radius: 12px;
-  border: 1px solid #bababa;
-  background: #fff;
-
-  color: #303030;
-  font-family: Manrope;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 500;
+  border: 1px solid var(--Black-200);
+  background: var(--White-100);
+  color: var(--Black-800);
+  font-weight: var(--FW-500);
   line-height: 120%;
+  cursor: pointer;
+}
+
+.filterButton:hover {
+  background: var(--Purple-700);
+}
+
+.active {
+  border: 1px solid var(--Purple-700);
 }
