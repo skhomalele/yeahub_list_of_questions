@@ -16,9 +16,9 @@ const QuestionItem = ({ title, rate, complexity, shortAnswer }) => {
   }, [isOpen]);
 
   return (
-    <article className={styles.questionCard}>
-      <div className={styles.questionCard__accordeon} onClick={() => setIsOpen(!isOpen)}>
-        <h3 className={styles.questionCard__title}>{title}</h3>
+    <article className={styles.card}>
+      <div className={styles.accordeon} onClick={() => setIsOpen(!isOpen)}>
+        <h3 className={styles.title}>{title}</h3>
         <img
           alt="arrow"
           src={accordeon}
@@ -27,22 +27,21 @@ const QuestionItem = ({ title, rate, complexity, shortAnswer }) => {
 
       <div
         ref={contentRef}
-        className={styles.questionCard__content}
+        className={styles.cardContent}
         style={{
           maxHeight: `${height}px`,
         }}>
-        <div className={styles.questionCard__meta}>
-          <p className={styles.questionCard__stat}>
-            Рейтинг: <span className={styles.questionCard__value}>{rate}</span>
-          </p>
-          <p className={styles.questionCard__stat}>
-            Сложность: <span className={styles.questionCard__value}>{complexity}</span>
-          </p>
+        <div className={styles.meta}>
+          <div className={styles.rate}>
+            <p className={styles.stat}>Рейтинг:</p>
+            <p className={styles.value}>{rate}</p>
+          </div>
+          <div className={styles.rate}>
+            <p className={styles.stat}> Сложность:</p>
+            <p className={styles.value}>{complexity}</p>
+          </div>
         </div>
-        <div
-          className={styles.questionCard__answer}
-          dangerouslySetInnerHTML={{ __html: shortAnswer }}
-        />
+        <div className={styles.answer} dangerouslySetInnerHTML={{ __html: shortAnswer }} />
       </div>
     </article>
   );

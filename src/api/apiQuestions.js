@@ -1,9 +1,15 @@
 import axios from 'axios';
+import { BASE_API_URL } from '../constants/constants';
 
-export const getQuestions = async () => {
+export const getQuestions = async (params = {}) => {
   try {
-    const response = await axios.get('https://api.yeatwork.ru/questions/public-questions');
-    return response.data.data;
+    const response = await axios.get(`${BASE_API_URL}/questions/public-questions`, {
+      params,
+    });
+
+    // return response.data.data;
+
+    return response.data;
   } catch (error) {
     console.log(error);
   }
@@ -11,20 +17,18 @@ export const getQuestions = async () => {
 
 // разобраться позже, сейчас просто для questionfilter сюда делаю
 
-export const getSkills = async () => {
+export const getSkills = async (params = {}) => {
   try {
-    const response = await axios.get('https://api.yeatwork.ru/skills/');
-    console.log(response.data);
+    const response = await axios.get(`${BASE_API_URL}/skills/`, { params });
     return response.data.data;
   } catch (error) {
     console.log(error);
   }
 };
 
-export const getSpecializations = async () => {
+export const getSpecializations = async (params = {}) => {
   try {
-    const response = await axios.get('https://api.yeatwork.ru/specializations/');
-    console.log(response.data.data);
+    const response = await axios.get(`${BASE_API_URL}/specializations/`, { params });
     return response.data.data;
   } catch (error) {
     console.log(error);
