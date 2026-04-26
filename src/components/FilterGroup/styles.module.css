@@ -1,41 +1,29 @@
-.filterGroup {
+.filter {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  align-self: stretch;
 }
 
-.filterGroup__category {
+.title {
+  color: var(--Black-700);
+  font-size: 14px;
+  font-weight: var(--FW-400);
+  line-height: 120%;
+}
+
+.category {
   display: flex;
-  align-items: flex-start;
-  align-content: flex-start;
   gap: 8px;
   flex-wrap: wrap;
 }
 
-.filterGroup__btntoggleContent {
+.toggleContent {
   background: none;
   border: none;
-  color: #5509cc;
-  font-family: Manrope;
+  color: var(--Purple-800);
   font-size: 14px;
-  font-style: normal;
   font-weight: 400;
-  line-height: normal;
-  text-decoration-line: underline;
-  text-decoration-style: solid;
-  text-decoration-skip-ink: none;
-  text-decoration-thickness: auto;
-  text-underline-offset: auto;
-  text-underline-position: from-font;
-}
-
-.FilterGroup__title {
-  color: #474747;
-  font-family: Manrope;
-  font-size: 14px;
-  font-style: normal;
-  font-weight: 400;
-  line-height: 120%;
+  text-decoration: underline;
+  cursor: pointer;
 }

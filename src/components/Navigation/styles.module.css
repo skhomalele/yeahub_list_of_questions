@@ -1,0 +1,42 @@
+.navList {
+  display: flex;
+  flex-direction: row;
+}
+
+.navLink {
+  padding: 10px;
+  line-height: 140%;
+  color: var(--Black-900);
+  border-radius: 12px;
+}
+
+.navLink:hover {
+  background: #f4f4f4;
+}
+
+@media (max-width: 1080px) {
+  .navList {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    gap: 4px;
+  }
+
+  .navLink {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    color: var(--Black-900);
+    line-height: 140%;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    border-radius: 8px;
+  }
+
+  .navLink:hover {
+    background: #f4f4f4;
+  }
+}

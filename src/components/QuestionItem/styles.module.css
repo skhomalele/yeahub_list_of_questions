@@ -1,76 +1,74 @@
-.questionCard {
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+.card {
   display: flex;
-  padding: 24px;
+  padding: 16px 24px;
   flex-direction: column;
   align-items: flex-start;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 10px 0 rgba(106, 99, 118, 0.1);
+  background: var(--White-100);
+  box-shadow: 0 4px 10px 0 var(--Shadow);
 }
 
-.questionCard__title {
+.title {
   margin: 0;
-  font-size: 1.1rem;
-  color: #191919;
-  font-family: Manrope;
-  font-weight: 500;
+  font-size: 20px;
+  color: var(--Black-900);
   line-height: 120%;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.questionCard__title::before {
+.title::before {
   content: '';
   display: inline-block;
   width: 8px;
   height: 8px;
-  background-color: #53f;
+  background-color: var(--Purple-700);
   border-radius: 50%;
   flex-shrink: 0;
 }
 
-.questionCard__meta {
+.meta {
   display: flex;
+  align-items: center;
   padding-top: 24px;
   gap: 40px;
 }
 
-.questionCard__stat {
+.rate {
+  display: flex;
+  background: var(--Black-10);
   padding: 6px 10px;
+  gap: 12px;
   border-radius: 8px;
-  background: #f8f8f8;
+  align-items: center;
 }
 
-.questionCard__value {
+.value {
   padding: 2px 4px;
   border-radius: 4px;
-  background: #6a0bff;
-  color: #fff;
-  font-family: Manrope;
+  background: var(--Purple-700);
+  color: var(--White-100);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: var(--FW-600);
   line-height: 120%;
-  margin-left: 12px;
 }
 
-.questionCard__answer {
-  color: #474747;
-  font-family: Manrope;
-  font-size: 16px;
-  font-style: normal;
-  font-weight: 500;
+.answer {
+  color: var(--Black-700);
   line-height: 140%;
 }
 
-.questionCard__answer p {
-  padding: 12px 0;
+.answer p {
+  margin-bottom: 16px;
 }
 
-.questionCard__answer p:first-child {
+.answer p:first-child {
   padding-top: 24px;
 }
-.questionCard__accordeon {
+.accordeon {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -81,18 +79,37 @@
 .accordeonIcon {
   width: 24px;
   height: 24px;
-  margin-left: 20px;
   flex-shrink: 0;
-  transition: transform 0.2s ease;
+  transition: transform 0.6s ease;
 }
 
 .rotated {
   transform: rotate(180deg);
 }
 
-.questionCard__content {
+.cardContent {
   max-height: 0;
   overflow: hidden;
   transition: all 0.6s ease;
   width: 100%;
+}
+
+.answer pre {
+  background: #282a36;
+  color: var(--Black-10);
+  padding: 20px;
+  border-radius: 16px;
+  font-family: 'Fira Code', monospace;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+@media (max-width: 500px) {
+  .title {
+    font-size: 16px;
+  }
+
+  .rate p {
+    font-size: 12px;
+  }
 }
