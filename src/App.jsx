@@ -1,14 +1,8 @@
-import Header from './components/Header/Header';
-import QuestionFilter from './components/QuestionFilter/QuestionFilter';
-import QuestionList from './components/QuestionList/QuestionList';
-import QuestionPage from './pages/QuestionPage/QuestionPage';
+import { RouterProvider } from 'react-router-dom';
+import { router } from './router';
 
 function App() {
-  return (
-    <>
-      <QuestionPage />
-    </>
-  );
+  return <RouterProvider router={router} />;
 }
 
 export default App;
