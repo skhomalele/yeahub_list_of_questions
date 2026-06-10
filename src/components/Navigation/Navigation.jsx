@@ -1,29 +1,38 @@
 import React from 'react';
 import styles from './styles.module.css';
+import { NavLink } from 'react-router-dom';
 
 const Navigation = () => {
   return (
     <nav className={styles.navigation}>
       <ul className={styles.navList}>
         <li className={styles.navItem}>
-          <a className={styles.navLink} href="/">
+          <NavLink
+            className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            to="/">
             База вопросов
-          </a>
+          </NavLink>
         </li>
         <li>
-          <a className={styles.navLink} href="/">
+          <NavLink
+            className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            to="a">
             Тренажер
-          </a>
+          </NavLink>
         </li>
         <li>
-          <a className={styles.navLink} href="/">
+          <NavLink
+            className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            to="b">
             Материалы
-          </a>
+          </NavLink>
         </li>
         <li>
-          <a className={styles.navLink} href="/">
+          <NavLink
+            className={({ isActive }) => `${styles.navLink} ${isActive ? styles.active : ''}`}
+            to="c">
             Навыки (hh)
-          </a>
+          </NavLink>
         </li>
       </ul>
     </nav>

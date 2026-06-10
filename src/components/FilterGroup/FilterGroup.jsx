@@ -9,7 +9,8 @@ const FilterGroup = ({ title, group = [], onToggle, selectedValue, selectedValue
 
   const getButtonState = (el) => {
     const activeValue = el.slug || el.id;
-    const isActive = activeValue === selectedValue || selectedValues.includes(activeValue);
+    const stringValue = String(activeValue);
+    const isActive = stringValue === String(selectedValue) || selectedValues.includes(stringValue);
 
     return { activeValue, isActive };
   };

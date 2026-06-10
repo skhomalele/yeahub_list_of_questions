@@ -10,6 +10,7 @@ const QuestionFilter = ({ filters, changeFilters, specializations }) => {
   const currentSpecialization = specializations?.find(
     (el) => el.slug === filters.specializationSlug,
   );
+
   const specId = currentSpecialization?.id;
 
   const { data: skills, isLoading } = useFetch(getSkills, {
@@ -26,7 +27,8 @@ const QuestionFilter = ({ filters, changeFilters, specializations }) => {
     }
   };
 
-  const handleToggleArray = (filterKey, value) => {
+  const handleToggleArray = (filterKey, rawValue) => {
+    const value = String(rawValue);
     const currentArray = filters[filterKey] || [];
     if (currentArray.includes(value)) {
       const newArr = currentArray.filter((el) => el !== value);

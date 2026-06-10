@@ -6,6 +6,7 @@ import hamburger_menu from '../../assets/hamburger_menu.svg';
 import styles from './styles.module.css';
 import Dropdown from '../Dropdown/Dropdown';
 import Navigation from '../Navigation/Navigation';
+import { Link } from 'react-router-dom';
 
 const Header = () => {
   return (
@@ -13,10 +14,10 @@ const Header = () => {
       <div className={styles.container}>
         <div className={styles.wrapper}>
           <div className={styles.left}>
-            <a className={styles.logo} href="/">
+            <Link className={styles.logo} to="/">
               <img src={logo} alt="logo_yeahub" />
               <img className={styles.yeahubLogo} src={yeahub} alt="logo_yeahub" />
-            </a>
+            </Link>
 
             <div className={styles.desktopNav}>
               <Navigation />
