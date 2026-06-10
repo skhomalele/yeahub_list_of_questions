@@ -1,5 +1,4 @@
 import React from 'react';
-import Header from '../../components/Header/Header';
 import QuestionFilter from '../../components/QuestionFilter/QuestionFilter';
 import QuestionList from '../../components/QuestionList/QuestionList';
 import styles from './styles.module.css';
@@ -20,10 +19,6 @@ const QuestionPage = () => {
 
   return (
     <>
-      <div className={styles.headerWrapper}>
-        <Header />
-      </div>
-
       <div className={styles.container}>
         <div className={styles.questionWrapper}>
           <QuestionList
@@ -43,9 +38,6 @@ const QuestionPage = () => {
             />
           </div>
         </div>
-      </div>
-      <div className={styles.footerWrapper}>
-        <Footer />
       </div>
     </>
   );

@@ -34,19 +34,26 @@ const QuestionList = ({
         </div>
       </div>
       <div className={styles.list}>
-        {isLoading
-          ? [...Array(10)].map((_, i) => <BaseSkeleton key={i} width={'100%'} height={40} />)
-          : questions.map((el) => (
-              <QuestionItem
-                key={el.id}
-                title={el.title}
-                rate={el.rate}
-                complexity={el.complexity}
-                shortAnswer={el.shortAnswer}
-              />
-            ))}
+        {isLoading ? (
+          [...Array(10)].map((_, i) => <BaseSkeleton key={i} width={'100%'} height={40} />)
+        ) : questions.length > 0 ? (
+          questions.map((el) => (
+            <QuestionItem
+              key={el.id}
+              title={el.title}
+              rate={el.rate}
+              complexity={el.complexity}
+              shortAnswer={el.shortAnswer}
+              slug={el.slug}
+            />
+          ))
+        ) : (
+          <h2>Ничего не найдено</h2>
+        )}
       </div>
-      {totalPages ? (
+      {isLoading ? (
+        <BaseSkeleton width={300} height={30} alignSelf={'center'} />
+      ) : totalPages > 0 ? (
         <Pagination
           totalPages={totalPages}
           currentPage={filters.page}
@@ -54,9 +61,7 @@ const QuestionList = ({
           handlePreviusPage={handlePreviusPage}
           handlePageClick={handlePageClick}
         />
-      ) : (
-        <BaseSkeleton width={300} height={30} alignSelf={'center'} />
-      )}
+      ) : null}
     </section>
   );
 };

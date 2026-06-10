@@ -1,13 +1,19 @@
 .navList {
   display: flex;
   flex-direction: row;
+  gap: 4px;
 }
 
 .navLink {
-  padding: 10px;
+  padding: 7px;
   line-height: 140%;
   color: var(--Black-900);
   border-radius: 12px;
+}
+
+.active {
+  background: #f4f4f4;
+  color: var(--Purple-700);
 }
 
 .navLink:hover {
@@ -29,14 +35,9 @@
     width: 100%;
     box-sizing: border-box;
     padding: 10px 12px;
-    color: var(--Black-900);
     line-height: 140%;
     text-decoration: none;
     transition: all 0.2s ease;
     border-radius: 8px;
-  }
-
-  .navLink:hover {
-    background: #f4f4f4;
   }
 }

@@ -1,8 +1,11 @@
 import styles from './styles.module.css';
 import accordeon from '../../assets/accordeon.svg';
+import arrow_right from '../../assets/arrow_right.svg';
 import { useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
+import AnswerQuestion from '../AnswerQuestion/AnswerQuestion';
 
-const QuestionItem = ({ title, rate, complexity, shortAnswer }) => {
+const QuestionItem = ({ title, rate, complexity, slug, shortAnswer }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [height, setHeight] = useState(0);
   const contentRef = useRef(null);
@@ -41,7 +44,14 @@ const QuestionItem = ({ title, rate, complexity, shortAnswer }) => {
             <p className={styles.value}>{complexity}</p>
           </div>
         </div>
-        <div className={styles.answer} dangerouslySetInnerHTML={{ __html: shortAnswer }} />
+        {/* див с метой по хорошему должен быть в отдельном компоненте */}
+        <AnswerQuestion answer={shortAnswer} withCard={false} />
+        <div className={styles.button}>
+          <Link className={styles.link} to={`${slug}`}>
+            Подробнее
+            <img src={arrow_right} alt="arrow_right" />
+          </Link>
+        </div>
       </div>
     </article>
   );
